@@ -21,18 +21,24 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <h3 class="panel-title">
-                                AJAX CRUD <a href="#" class="pull-right" data-toggle="modal" data-target="#myModal">
+                                AJAX CRUD <a href="#" id="addNew" class="pull-right" data-toggle="modal"
+                                    data-target="#myModal">
                                     <i class="fa fa-plus" aria-hidden="true"></i>
                                 </a>
                             </h3>
                         </div>
                         <div class="panel-body">
                             <ul class="list-group">
-                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Cras justo odio</li>
-                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Dapibus ac facilisis in</li>
-                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Morbi leo risus</li>
-                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Porta ac consectetur ac</li>
-                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Vestibulum at eros</li>
+                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Cras
+                                    justo odio</li>
+                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Dapibus
+                                    ac facilisis in</li>
+                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Morbi leo
+                                    risus</li>
+                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">Porta ac
+                                    consectetur ac</li>
+                                <li class="list-group-item ourItem" data-toggle="modal" data-target="#myModal">
+                                    Vestibulum at eros</li>
                             </ul>
                         </div>
                     </div>
@@ -53,8 +59,10 @@
                     <input type="text" placeholder="Write Item Here" id="addItem" class="form-control">
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-warning" id="delete" data-dismiss="modal" style="display: none">Delete</button>
-                    <button type="button" class="btn btn-primary" id="saveChanges" style="display: none">Save changes</button>
+                    <button type="button" class="btn btn-warning" id="delete" data-dismiss="modal"
+                        style="display: none">Delete</button>
+                    <button type="button" class="btn btn-primary" id="saveChanges" style="display: none">Save
+                        changes</button>
                     <button type="button" class="btn btn-primary" id="AddButton">Add Item</button>
                 </div>
             </div><!-- /.modal-content -->
@@ -66,17 +74,38 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"
         integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous">
     </script>
+    {{ csrf_field() }}
     <script>
-        $(document).ready(function(){
-            $('.ourItem').each(function(){
-                $(this).click(function(event){
+        $(document).ready(function() {
+            $('.ourItem').each(function() {
+                $(this).click(function(event) {
                     const text = $(this).text()
                     $('#title').text('Edit Item')
                     $('#addItem').val(text)
                     $('#delete').show('400')
                     $('#saveChanges').show('400')
                     $('#AddButton').hide('400')
-                    console.log(text)
+                })
+            })
+            
+            $('#addNew').click(function(event){
+                $('#title').text('Add New Item')
+                $('#addItem').val('')
+                $('#delete').hide('400')
+                $('#saveChanges').hide('400')
+                $('#AddButton').show('400')
+            })
+
+            // add new Item
+            $('#AddButton').click(function(event){
+                const text = $('#addItem').val()
+                const request = {
+                    'text' : text,
+                    '_token' : $('input[name=_token]').val()
+                }
+                // Ajax Add Item
+                $.post('ajax', request ,function(data){
+                    console.log(data)
                 })
             })
         })

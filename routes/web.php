@@ -15,6 +15,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/ajax',function(){
-    return view('ajax');
-});
+Route::get('ajax','AjaxController@index');
+Route::post('ajax','AjaxController@create');
