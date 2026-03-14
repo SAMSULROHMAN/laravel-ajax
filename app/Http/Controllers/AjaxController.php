@@ -9,7 +9,8 @@ class AjaxController extends Controller
 {
     public function index()
     {
-       return view('ajax');
+        $items = Item::all();
+        return view('ajax',compact('items'));
     }
 
     public function create(Request $request)
@@ -20,5 +21,9 @@ class AjaxController extends Controller
         return 'Done';
     }
 
-
+    public function delete(Request $request)
+    {
+        Item::where('id',$request->id)->delete();
+        return $request->all();
+    }
 }
