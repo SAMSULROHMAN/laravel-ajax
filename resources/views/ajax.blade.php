@@ -59,7 +59,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-warning" id="delete" data-dismiss="modal"
                         style="display: none">Delete</button>
-                    <button type="button" class="btn btn-primary" id="saveChanges" style="display: none">Save
+                    <button type="button" class="btn btn-primary" id="saveChanges" data-dismiss="modal" style="display: none">Save
                         changes</button>
                     <button type="button" class="btn btn-primary" id="AddButton" data-dismiss="modal">Add Item</button>
                 </div>
@@ -76,9 +76,10 @@
     <script>
         $(document).ready(function () {
             $(document).on('click', '.ourItem', function (event) {
-                const text = $(this).text()
+                var text = $(this).text()
                 const id = $(this).find('#itemId').val()
                 $('#title').text('Edit Item')
+                var text = $.trim(text)
                 $('#addItem').val(text)
                 $('#delete').show('400')
                 $('#saveChanges').show('400')
@@ -101,11 +102,15 @@
                     'text': text,
                     '_token': $('input[name=_token]').val()
                 }
-                // Ajax Add Item
-                $.post('ajax', request, function (data) {
-                    console.log(data)
-                    $('#items').load(location.href + ' #items')
-                })
+                if (text == "") {
+                    alert('Please type Anything for Item Fool')
+                } else {
+                    // Ajax Add Item
+                    $.post('ajax', request, function (data) {
+                        console.log(data)
+                        $('#items').load(location.href + ' #items')
+                    })   
+                }
             })
 
             // Delete button
@@ -115,7 +120,24 @@
                     'id': id,
                     '_token': $('input[name=_token]').val()
                 }
+                // Ajax Delete Item
                 $.post('ajax/delete', requestDelete, function (data) {
+                    $('#items').load(location.href + ' #items')
+                    console.log(data)
+                })
+            })
+
+            // Update button
+            $('#saveChanges').click(function (event) {
+                const id = $('#id').val()
+                const value = $.trim($('#addItem').val())
+                const requestUpdate = {
+                    'id' : id,
+                    'value': value,
+                    '_token': $('input[name=_token]').val()
+                }
+                // Ajax Update Item
+                $.post('ajax/update', requestUpdate, function (data) {
                     $('#items').load(location.href + ' #items')
                     console.log(data)
                 })

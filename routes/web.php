@@ -18,3 +18,4 @@ Route::get('/', function () {
 Route::get('ajax','AjaxController@index');
 Route::post('ajax','AjaxController@create');
 Route::post('ajax/delete','AjaxController@delete');
+Route::post('ajax/update','AjaxController@update');

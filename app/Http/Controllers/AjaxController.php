@@ -26,4 +26,12 @@ class AjaxController extends Controller
         Item::where('id',$request->id)->delete();
         return $request->all();
     }
+
+    public function update(Request $request)
+    {
+        $item = Item::find($request->id);
+        $item->item = $request->value;
+        $item->save();
+        return $item;
+    }
 }
